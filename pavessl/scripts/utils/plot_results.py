@@ -103,12 +103,13 @@ def _plot_knn_valid_history(
         sharex=True,
         sharey="row",
     )
+    axs = axs.flatten()
     for (x, metric), (y, k_value), (color_index, source) in product(
         enumerate(metrics),
         enumerate(ks),
         enumerate(exp_args.sources),
     ):
-        ax = axs[x, y]
+        ax = axs[x * len(ks) + y]
         for model_name, ls in zip(model_names, ("solid", "dotted")):
             label_suffix = "" if len(model_names) < 2 else f" ({model_name})"
             ax.plot(
@@ -255,35 +256,35 @@ def _main(args):
                 experiment_dir=exp_dir,
                 model_names=models,
                 ks=[5, 10, 25],
-                metrics=["macro_accuracy", "weighted_accuracy"],
+                metrics=["macro_accuracy"],
                 save_file=(plots_dir / "accuracy_history.png"),
             )
             _ = _plot_knn_valid_history(
                 experiment_dir=exp_dir,
                 model_names=models,
                 ks=[5, 10, 25],
-                metrics=["macro_precision", "weighted_precision"],
+                metrics=["macro_precision"],
                 save_file=(plots_dir / "precision_history.png"),
             )
             _ = _plot_knn_valid_history(
                 experiment_dir=exp_dir,
                 model_names=models,
                 ks=[5, 10, 25],
-                metrics=["macro_sensitivity", "weighted_sensitivity"],
+                metrics=["macro_sensitivity"],
                 save_file=(plots_dir / "sensitivity_history.png"),
             )
             _ = _plot_knn_valid_history(
                 experiment_dir=exp_dir,
                 model_names=models,
                 ks=[5, 10, 25],
-                metrics=["macro_specificity", "weighted_specificity"],
+                metrics=["macro_specificity"],
                 save_file=(plots_dir / "specificity_history.png"),
             )
             _ = _plot_knn_valid_history(
                 experiment_dir=exp_dir,
                 model_names=models,
                 ks=[5, 10, 25],
-                metrics=["macro_f1_score", "weighted_f1_score"],
+                metrics=["macro_f1_score"],
                 save_file=(plots_dir / "f1_score_history.png"),
             )
 
