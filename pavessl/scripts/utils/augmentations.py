@@ -5,15 +5,30 @@ import torch
 import torchvision.transforms.v2.functional as F_v2
 from PIL import Image
 
-from pavessl import GLOBAL_SCALE, GLOBAL_SIZE, LOCAL_SCALE, data
+from pavessl import (
+    GLOBAL_SCALE,
+    GLOBAL_SIZE,
+    LOCAL_SCALE,
+    LOCAL_SIZE,
+    TUNE_SIZE,
+    data,
+)
 
 
 def _main(args):
     args.save_dir.mkdir(exist_ok=True, parents=True)
-    half_size = GLOBAL_SIZE // 2
-    g_size = int(1.01 * GLOBAL_SIZE)
-    global_transform = data.get_augmentation(g_size, GLOBAL_SCALE)
-    local_transform = data.get_augmentation(half_size, LOCAL_SCALE)
+    global_strong = data.get_augmentation(
+        GLOBAL_SIZE,
+        GLOBAL_SCALE,
+        stronger=True,
+    )
+    global_weak = data.get_augmentation(
+        GLOBAL_SIZE,
+        GLOBAL_SCALE,
+        stronger=False,
+    )
+    local_weak = data.get_augmentation(LOCAL_SIZE, LOCAL_SCALE, stronger=False)
+    tune_weak = data.get_augmentation(TUNE_SIZE, stronger=False)
     for processed, img_path in enumerate(args.images.glob(args.glob)):
         if processed >= args.max_images:
             break
@@ -22,19 +37,14 @@ def _main(args):
         img = Image.open(img_path).convert("RGB")
         img.save(save_dir / img_path.name)
         img = F_v2.to_dtype(F_v2.to_image(img), dtype=torch.float32, scale=True)
-        # Multi-crop strategy
-        orig_resized = F_v2.resize(img, int(1.52 * GLOBAL_SIZE))
-        c, h, w = orig_resized.shape
-        grid_img = orig_resized.new_zeros((c, h, int(w + 1.02 * GLOBAL_SIZE)))
-        grid_img[:, :, :w].copy_(orig_resized)
-        grid_img[:, :g_size, -g_size:].copy_(global_transform(img))
-        for i in range(2):
-            start = grid_img.shape[-1] - g_size + i * int(1.02 * half_size)
-            grid_img[:, -half_size:, start : start + half_size].copy_(
-                local_transform(img)
-            )
-        grid_img = F_v2.to_pil_image(grid_img)
-        grid_img.save(save_dir / "multi_views.jpg")
+        aug_img = global_strong(img)
+        F_v2.to_pil_image(aug_img).save(save_dir / "global_strong.jpg")
+        aug_img = global_weak(img)
+        F_v2.to_pil_image(aug_img).save(save_dir / "global_weak.jpg")
+        aug_img = local_weak(img)
+        F_v2.to_pil_image(aug_img).save(save_dir / "local_weak.jpg")
+        aug_img = tune_weak(img)
+        F_v2.to_pil_image(aug_img).save(save_dir / "tune_weak.jpg")
 
 
 def _get_args_parser():
