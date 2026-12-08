@@ -1,20 +1,16 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 
 [project]
 name = "pavessl"
-authors = [{name = "nelioasousa"}]
+authors = [{ name = "nelioasousa", email = "corneliosousaphb@gmail.com" }]
 description = "Pre-training vision models using SSL"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.12"
+dependencies = []
 readme = "README.md"
-dynamic = ["dependencies"]
-
-[project.optional-dependencies]
-cpu = ["torch", "torchvision"]
-dev = ["ruff"]
 
 [project.urls]
 Source = "https://github.com/nelioasousa/PaveSSL"
@@ -34,12 +30,6 @@ augmentations = "pavessl.scripts.utils.augmentations:_run"
 
 
 [tool]
-
-[tool.setuptools]
-packages = ["pavessl"]
-
-[tool.setuptools.dynamic]
-dependencies = {file = ["requirements-base.in"]}
 
 [tool.ruff]
 line-length = 80
