@@ -9,7 +9,13 @@ authors = [{ name = "nelioasousa", email = "corneliosousaphb@gmail.com" }]
 description = "Pre-training vision models using SSL"
 version = "0.2.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
 readme = "README.md"
 
 [project.urls]
@@ -28,8 +34,22 @@ classification = "pavessl.scripts.eval.classification:_run"
 plot-results = "pavessl.scripts.utils.plot_results:_run"
 augmentations = "pavessl.scripts.utils.augmentations:_run"
 
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.17.6",
+]
+
 
 [tool]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132", marker = "sys_platform == 'win32'" }
+torchvision = { index = "pytorch-cu132", marker = "sys_platform == 'win32'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
 
 [tool.ruff]
 line-length = 80
