@@ -221,11 +221,11 @@ def _main(args):
                     for i, (img_crop, cropped_bboxes) in enumerate(processed):
                         crop_name = f"{img_path.stem}_{i}"
                         img_crop.save(
-                            dst_folder / f"train/images/{crop_name}{img_path.suffix}"
+                            dst_folder / f"{split}/images/{crop_name}{img_path.suffix}"
                         )
                         _save_bboxes_to_annotation(
                             cropped_bboxes,
-                            dst_folder / f"train/annotations/{crop_name}.txt",
+                            dst_folder / f"{split}/annotations/{crop_name}.txt",
                             classes,
                         )
                     continue
