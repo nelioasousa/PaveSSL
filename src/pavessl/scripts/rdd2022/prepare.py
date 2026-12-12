@@ -165,7 +165,7 @@ def _prepare_dst_folder(dest_folder: Path):
 
 
 def _main(args):
-    classes = sorted(CLASS_RENAME_MAP.values())
+    classes = sorted(frozenset(CLASS_RENAME_MAP.values()))
     args.save_dir.mkdir(exist_ok=True, parents=True)
     (args.save_dir / "classes.txt").write_text("\n".join(classes))
     for source_folder in sorted(args.data.iterdir()):
