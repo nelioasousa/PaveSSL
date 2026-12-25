@@ -22,6 +22,12 @@ endlocal & (
 
     uv run classification -d "%EXP_DIR%" -k "%CKP_KEY%" --save-folder India_freeze --eval-source India --freeze -1 || exit /b
     uv run classification -d "%EXP_DIR%" -k "%CKP_KEY%" --save-folder India_tune --eval-source India || exit /b
+
+    uv run classification -d "%EXP_DIR%" -k "%CKP_KEY%" --save-folder United_States_freeze --eval-source United_States --freeze -1 || exit /b
+    uv run classification -d "%EXP_DIR%" -k "%CKP_KEY%" --save-folder United_States_tune --eval-source United_States || exit /b
+
+    uv run classification --eval-source India --freeze 0 || exit /b
+    uv run classification --eval-source United_States --freeze 0 || exit /b
 )
 
 exit /b 0

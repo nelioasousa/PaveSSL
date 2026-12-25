@@ -22,3 +22,9 @@ uv run classification -d "$EXP_DIR" -k "$CKP_KEY" --save-folder Norway --eval-so
 
 uv run classification -d "$EXP_DIR" -k "$CKP_KEY" --save-folder India_freeze --eval-source India --freeze -1
 uv run classification -d "$EXP_DIR" -k "$CKP_KEY" --save-folder India_tune --eval-source India
+
+uv run classification -d "$EXP_DIR" -k "$CKP_KEY" --save-folder United_States_freeze --eval-source United_States --freeze -1
+uv run classification -d "$EXP_DIR" -k "$CKP_KEY" --save-folder United_States_tune --eval-source United_States
+
+uv run classification --eval-source India --freeze 0
+uv run classification --eval-source United_States --freeze 0
