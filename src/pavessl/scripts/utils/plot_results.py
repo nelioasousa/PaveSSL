@@ -14,7 +14,7 @@ def plot_loss_history(
     metric_name: str,
     metric_unit: str,
     save_file: str | Path,
-):
+) -> None:
     loss_history_df = loss_history_df.copy()
     loss_history_df["epoch"] = np.arange(1, len(loss_history_df) + 1)
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -34,7 +34,7 @@ def plot_loss_history(
     ax.legend()
     ax.grid(axis="y", alpha=0.7, linestyle="--")
     fig.savefig(save_file, dpi=300, bbox_inches="tight")
-    return fig, ax
+    plt.close(fig)
 
 
 def _plot_loss_history(
@@ -42,7 +42,7 @@ def _plot_loss_history(
     metric_name: str,
     metric_unit: str,
     save_file: Path,
-):
+) -> None:
     try:
         loss_df = pd.read_csv(experiment_dir / "loss_history.csv", header=0)
     except FileNotFoundError:
@@ -66,7 +66,7 @@ def _plot_knn_valid_history(
     save_file: Path,
     ks: list[int] | None = None,
     metrics: list[str] | None = None,
-):
+) -> None:
     exp_args = load_exp_arguments(experiment_dir)
     try:
         valid_df = pd.read_csv(experiment_dir / "valid_history.csv", header=0)
@@ -138,13 +138,13 @@ def _plot_knn_valid_history(
             )
     fig.tight_layout()
     fig.savefig(save_file, dpi=300, bbox_inches="tight")
-    return fig, ax
+    plt.close(fig)
 
 
 def plot_valid_history(
     valid_history_df: pd.DataFrame,
     save_file: str | Path,
-):
+) -> None:
     valid_history_df = valid_history_df.copy()
     valid_history_df["epoch"] = np.arange(1, len(valid_history_df) + 1)
     macro_metrics = sorted(
@@ -177,7 +177,7 @@ def plot_valid_history(
     axs[1].legend()
     fig.tight_layout()
     fig.savefig(save_file, dpi=300, bbox_inches="tight")
-    return fig, axs
+    plt.close(fig)
 
 
 def _get_args_parser():
