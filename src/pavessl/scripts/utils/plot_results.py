@@ -110,6 +110,7 @@ def _plot_knn_valid_history(
         enumerate(exp_args.sources),
     ):
         ax = axs[x * len(ks) + y]
+        # ax.set_ylim(0, 1.0)
         for model_name, ls in zip(model_names, ("solid", "dotted")):
             label_suffix = "" if len(model_names) < 2 else f" ({model_name})"
             ax.plot(
@@ -136,7 +137,14 @@ def _plot_knn_valid_history(
                 labelleft=False,
                 labelright=True,
             )
-    fig.tight_layout()
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.95,
+        bottom=0.12,
+        top=0.90,
+        hspace=0.05,
+        wspace=0.05,
+    )
     fig.savefig(save_file, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
